@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реклама: почему нет профессии мощнее</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --red: #E8001D;
+  --red-soft: rgba(232,0,29,0.08);
+  --red-mid: rgba(232,0,29,0.3);
+  --surface: #ffffff;
+  --surface2: #f5f5f5;
+  --surface3: #eeeeee;
+  --text: #111111;
+  --text2: #444444;
+  --muted: #888888;
+  --border: #e0e0e0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Manrope', sans-serif; background: #ebebeb; color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+.hdr { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: var(--black); position: sticky; top: 0; z-index: 100; }
+.hdr-logo { font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.06em; color: #fff; line-height: 1.5; }
+.hdr-logo span { color: var(--red); }
+.hdr-prog { display: flex; align-items: center; gap: 0.65rem; }
+.prog-track { width: 130px; height: 3px; background: rgba(255,255,255,0.18); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--red); border-radius: 3px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+.prog-txt { font-family: 'Unbounded', sans-serif; font-size: 0.52rem; color: rgba(255,255,255,0.45); white-space: nowrap; }
+
+/* INTRO */
+.intro { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 2.5rem; }
+.intro-box { background: var(--black); border-radius: 20px; padding: 2.75rem 2.5rem; color: #fff; position: relative; overflow: hidden; }
+.intro-box::after { content: ''; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(232,0,29,0.2) 0%, transparent 70%); pointer-events: none; }
+.intro-tag { display: inline-block; font-family: 'Unbounded', sans-serif; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); border: 1px solid rgba(232,0,29,0.4); padding: 0.28rem 0.8rem; border-radius: 20px; margin-bottom: 1.4rem; }
+.intro h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.5rem, 4vw, 2.7rem); font-weight: 900; line-height: 1.18; margin-bottom: 1rem; }
+.intro h1 span { color: var(--red); }
+.intro p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 560px; margin-bottom: 2rem; }
+.intro-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.isv { font-family: 'Unbounded', sans-serif; font-size: 1.35rem; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 0.22rem; }
+.isl { font-size: 0.62rem; color: rgba(255,255,255,0.4); line-height: 1.4; }
+.btn-start { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--red); color: #fff; font-family: 'Unbounded', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.85rem 2rem; border-radius: 8px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,0,29,0.45); }
+.intro-note { margin-top: 0.8rem; font-size: 0.65rem; color: rgba(255,255,255,0.3); }
+
+/* QUIZ */
+.quiz-wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; display: none; }
+.q-card { animation: fadeUp 0.3s ease both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.q-head { background: var(--black); border-radius: 14px 14px 0 0; padding: 1.2rem 1.5rem 1rem; }
+.q-num { font-family: 'Unbounded', sans-serif; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.15em; color: rgba(232,0,29,0.9); margin-bottom: 0.45rem; text-transform: uppercase; }
+.q-text { font-family: 'Unbounded', sans-serif; font-size: clamp(0.9rem, 2.4vw, 1.25rem); font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 0.3rem; }
+.q-sub { font-size: 0.78rem; color: rgba(255,255,255,0.38); line-height: 1.5; }
+.q-body { background: var(--surface); border-radius: 0 0 14px 14px; padding: 1.2rem 1.5rem 1.5rem; box-shadow: 0 3px 18px rgba(0,0,0,0.08); }
+
+/* OPTIONS */
+.options { display: flex; flex-direction: column; gap: 0.55rem; }
+.opt { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.17s; }
+.opt:hover:not(.disabled) { border-color: #bbb; background: #e9e9e9; transform: translateX(3px); }
+.opt.correct { background: #f0faf6; border-color: #10b981; }
+.opt.wrong { background: #fff4f4; border-color: #ef4444; }
+.opt.disabled { cursor: default; }
+.opt-l { width: 28px; height: 28px; border-radius: 6px; background: var(--surface3); border: 1.5px solid #ddd; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 700; color: var(--text2); flex-shrink: 0; transition: all 0.17s; }
+.opt.correct .opt-l { background: #d1fae5; border-color: #10b981; color: #047857; }
+.opt.wrong .opt-l { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+.opt-t { font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.4; flex: 1; }
+.opt-i { font-size: 0.95rem; flex-shrink: 0; opacity: 0; transition: opacity 0.2s; }
+.opt.correct .opt-i, .opt.wrong .opt-i { opacity: 1; }
+
+/* ANSWER */
+.ab { display: none; margin-top: 1.2rem; animation: fadeUp 0.28s ease both; }
+.ab.show { display: block; }
+.verdict { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.95rem; border-radius: 9px; margin-bottom: 1rem; font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 700; }
+.verdict.ok { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; }
+.verdict.no { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+
+/* INSIGHT CARD */
+.insight { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.3rem; margin-bottom: 0.7rem; }
+.ititle { font-family: 'Unbounded', sans-serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; color: var(--red); text-transform: uppercase; margin-bottom: 0.7rem; }
+.itext { font-size: 0.84rem; color: var(--text2); line-height: 1.75; margin-bottom: 0.85rem; }
+.itext strong { color: var(--text); }
+.itext em { color: var(--red); font-style: normal; font-weight: 700; }
+
+/* TIMELINE */
+.tl { position: relative; padding-left: 1.35rem; margin: 0.8rem 0; }
+.tl::before { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--red), rgba(232,0,29,0.1)); }
+.tli { position: relative; margin-bottom: 0.7rem; padding-left: 0.7rem; }
+.tli::before { content: ''; position: absolute; left: -0.78rem; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); border: 2px solid #fff; }
+.tly { font-family: 'Unbounded', sans-serif; font-size: 0.53rem; font-weight: 700; color: var(--red); margin-bottom: 0.12rem; }
+.tlf { font-size: 0.77rem; color: var(--text2); line-height: 1.5; }
+
+/* BARS */
+.drow { display: flex; flex-direction: column; gap: 0.52rem; margin: 0.8rem 0; }
+.bi { display: flex; align-items: center; gap: 0.6rem; }
+.bl { font-size: 0.69rem; color: var(--text2); width: 135px; flex-shrink: 0; line-height: 1.3; }
+.bt { flex: 1; height: 7px; background: #e0e0e0; border-radius: 7px; overflow: hidden; }
+.bf { height: 100%; border-radius: 7px; background: var(--red); width: 0; transition: width 0.85s cubic-bezier(.4,0,.2,1); }
+.bf.g { background: #10b981; }
+.bf.y { background: #f59e0b; }
+.bf.b { background: #3b82f6; }
+.bf.p { background: #8b5cf6; }
+.bf.r2 { background: #ef4444; }
+.bv { font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 700; color: var(--text); width: 66px; text-align: right; flex-shrink: 0; }
+
+/* STAT GRID */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(128px,1fr)); gap: 0.55rem; margin: 0.8rem 0; }
+.sbox { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; text-align: center; }
+.sbv { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 0.28rem; }
+.sbl { font-size: 0.62rem; color: var(--muted); line-height: 1.4; }
+
+/* IMAGE GRID */
+.igrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 0.55rem; margin: 0.8rem 0; }
+.icard { border-radius: 9px; overflow: hidden; background: #fff; border: 1px solid var(--border); }
+.icard img { width: 100%; height: 125px; object-fit: cover; display: block; }
+.icap { padding: 0.4rem 0.5rem; font-size: 0.6rem; color: var(--muted); line-height: 1.35; }
+
+/* QUOTE */
+.bquote { border-left: 3px solid var(--red); padding: 0.7rem 0.95rem; margin: 0.8rem 0; background: #fff7f7; border-radius: 0 8px 8px 0; font-size: 0.86rem; font-weight: 600; color: var(--text); line-height: 1.65; font-style: italic; }
+
+/* AS QUOTE */
+.asq { background: var(--black); border-radius: 12px; padding: 1.2rem 1.3rem; margin: 0.8rem 0; position: relative; overflow: hidden; }
+.asq::before { content: '"'; position: absolute; top: -12px; left: 8px; font-size: 5.5rem; font-family: Georgia, serif; color: rgba(232,0,29,0.1); line-height: 1; pointer-events: none; }
+.asqt { font-size: 0.84rem; color: rgba(255,255,255,0.82); line-height: 1.75; font-style: italic; margin-bottom: 0.6rem; position: relative; z-index: 1; }
+.asqa { font-family: 'Unbounded', sans-serif; font-size: 0.56rem; font-weight: 700; color: var(--red); }
+
+/* SOURCE */
+.src { display: inline-flex; align-items: center; gap: 0.22rem; font-size: 0.58rem; color: var(--muted); background: #fff; border: 1px solid var(--border); padding: 0.18rem 0.55rem; border-radius: 20px; margin-top: 0.35rem; }
+
+/* SUPER CONCLUSION */
+.sc { background: var(--red); border-radius: 14px; padding: 1.5rem 1.75rem; margin: 1rem 0 0.5rem; text-align: center; }
+.sc-t { font-family: 'Unbounded', sans-serif; font-size: clamp(0.9rem, 2.4vw, 1.15rem); font-weight: 400; color: rgba(255,255,255,0.9); line-height: 1.65; }
+.sc-t strong { font-weight: 900; color: #ffffff; }
+.sc-t span { color: #ffffff; font-weight: 900; }
+
+/* NEXT BTN */
+.btn-next { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--red); color: #fff; font-family: 'Unbounded', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.78rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; margin-top: 1.2rem; transition: transform 0.15s, box-shadow 0.15s; }
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(232,0,29,0.4); }
+
+/* ROLE SELECT */
+.role-wrap { max-width: 860px; margin: 0 auto; padding: 2.6rem 1.5rem 3rem; display: none; }
+.role-wrap.show { display: block; animation: fadeUp 0.3s ease both; }
+.role-h { font-family:'Unbounded',sans-serif; font-size:clamp(1.2rem,3.4vw,1.9rem); font-weight:900; line-height:1.25; margin-bottom:0.55rem; }
+.role-h span { color:var(--red); }
+.role-sub { font-size:0.85rem; color:var(--text2); line-height:1.65; margin-bottom:1.7rem; max-width:540px; }
+.role-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:0.7rem; }
+.role-card { display:flex; align-items:center; gap:0.9rem; background:var(--surface); border:1.5px solid var(--border); border-radius:13px; padding:1.05rem 1.1rem; cursor:pointer; transition:all 0.16s; }
+.role-card:hover { border-color:var(--red); transform:translateY(-2px); box-shadow:0 8px 22px rgba(232,0,29,0.14); }
+.role-ic { width:44px; height:44px; border-radius:10px; background:var(--red-soft); display:flex; align-items:center; justify-content:center; font-size:1.35rem; flex-shrink:0; }
+.role-tx b { display:block; font-family:'Unbounded',sans-serif; font-size:0.7rem; font-weight:700; color:var(--text); margin-bottom:0.22rem; line-height:1.3; }
+.role-tx span { font-size:0.69rem; color:var(--muted); line-height:1.4; }
+
+/* HOOK */
+.hook-wrap { max-width:760px; margin:0 auto; padding:3.2rem 1.5rem; display:none; }
+.hook-wrap.show { display:block; animation: fadeUp 0.3s ease both; }
+.hook-box { background:var(--black); border-radius:18px; padding:2.5rem 2.3rem; color:#fff; position:relative; overflow:hidden; }
+.hook-box::after { content:''; position:absolute; top:-70px; right:-70px; width:250px; height:250px; border-radius:50%; background:radial-gradient(circle,rgba(232,0,29,0.2) 0%,transparent 70%); pointer-events:none; }
+.hook-tag { display:inline-block; font-family:'Unbounded',sans-serif; font-size:0.5rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--red); border:1px solid var(--red-mid); padding:0.26rem 0.75rem; border-radius:20px; margin-bottom:1.2rem; }
+.hook-tx { font-size:0.98rem; color:rgba(255,255,255,0.82); line-height:1.8; margin-bottom:1.8rem; position:relative; z-index:1; }
+.hook-tx b { color:#fff; font-weight:700; }
+
+/* ROLE NOTE (personal conclusion) */
+.rnote { background:#0f0f0f; border:1px solid rgba(232,0,29,0.35); border-left:3px solid var(--red); border-radius:0 12px 12px 0; padding:0.95rem 1.15rem; margin-top:0.75rem; }
+.rnote-l { display:block; font-family:'Unbounded',sans-serif; font-size:0.53rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--red); margin-bottom:0.45rem; }
+.rnote-t { font-size:0.85rem; color:rgba(255,255,255,0.9); line-height:1.72; }
+.rnote-t b { color:#fff; }
+
+/* ===== FINAL SCREEN ===== */
+.final-screen { display: none; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 5rem; animation: fadeUp 0.35s ease both; }
+.final-screen.show { display: block; }
+.scard { background: var(--black); border-radius: 20px; padding: 2.5rem 2rem 2.2rem; color: #fff; text-align: center; margin-bottom: 1rem; position: relative; overflow: hidden; }
+.scard::before { content: ''; position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%); width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(232,0,29,0.12) 0%, transparent 70%); pointer-events: none; }
+.scirc { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 1.2rem; background: rgba(232,0,29,0.07); position: relative; z-index: 1; }
+.snum { font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 900; color: var(--red); line-height: 1; }
+.sden { font-size: 0.62rem; color: rgba(255,255,255,0.38); }
+.stit { font-family: 'Unbounded', sans-serif; font-size: 1.2rem; font-weight: 900; margin-bottom: 0.6rem; line-height: 1.3; position: relative; z-index: 1; }
+.ssub { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 500px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* FINAL BLOCK (white card) */
+.fblock { background: var(--surface); border-radius: 16px; padding: 1.7rem 1.6rem; margin-bottom: 1rem; border: 1px solid var(--border); box-shadow: 0 3px 18px rgba(0,0,0,0.06); }
+.fb-tag { display: inline-block; font-family: 'Unbounded', sans-serif; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); border: 1px solid var(--red-mid); padding: 0.26rem 0.75rem; border-radius: 20px; margin-bottom: 1rem; }
+.fb-h { font-family: 'Unbounded', sans-serif; font-size: clamp(1rem,3vw,1.35rem); font-weight: 900; color: var(--text); line-height: 1.32; margin-bottom: 0.9rem; }
+.fb-h span { color: var(--red); }
+.fb-p { font-size: 0.86rem; color: var(--text2); line-height: 1.75; margin-bottom: 0.9rem; }
+.fb-p strong { color: var(--text); }
+.fb-p em { color: var(--red); font-style: normal; font-weight: 700; }
+
+/* мандарины */
+.tang { display: flex; align-items: stretch; gap: 0.7rem; margin: 1rem 0 0.4rem; }
+.tang-c { flex: 1; text-align: center; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 0.6rem; }
+.tang-c.now { border-color: #10b981; background: #f0faf6; }
+.tang-c.late { border-color: var(--red); background: #fff4f4; }
+.tang-em { font-size: 1.5rem; line-height: 1; margin-bottom: 0.4rem; }
+.tang-v { font-family: 'Unbounded', sans-serif; font-size: 1.15rem; font-weight: 900; line-height: 1; margin-bottom: 0.3rem; }
+.tang-c.now .tang-v { color: #047857; }
+.tang-c.late .tang-v { color: var(--red); }
+.tang-l { font-size: 0.62rem; color: var(--muted); line-height: 1.35; }
+
+/* искать негде list */
+.flist { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.4rem; }
+.fitem { display: flex; gap: 0.75rem; align-items: flex-start; background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 0.85rem 0.95rem; }
+.fic { font-size: 1.05rem; line-height: 1.4; flex-shrink: 0; }
+.fit { font-size: 0.82rem; color: var(--text2); line-height: 1.65; }
+.fit strong { color: var(--text); }
+.fit span { color: var(--red); font-weight: 700; }
+
+/* codeword CTA */
+.cw-card { background: var(--black); border-radius: 16px; padding: 2rem 1.7rem; text-align: center; position: relative; overflow: hidden; }
+.cw-card::after { content: ''; position: absolute; top: -70px; right: -70px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(232,0,29,0.22) 0%, transparent 70%); pointer-events: none; }
+.cw-h { font-family: 'Unbounded', sans-serif; font-size: 1.05rem; font-weight: 900; color: #fff; line-height: 1.35; margin-bottom: 0.9rem; position: relative; z-index: 1; }
+.cw-h span { color: var(--red); }
+.cw-p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 480px; margin: 0 auto 1.4rem; position: relative; z-index: 1; }
+.cw-box { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 1.3rem 1rem; max-width: 440px; margin: 0 auto 1.3rem; position: relative; z-index: 1; }
+.cw-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.5); margin-bottom: 0.6rem; }
+.cw-word { font-family: 'Unbounded', sans-serif; font-size: clamp(1.6rem,6vw,2.2rem); font-weight: 900; color: #fff; letter-spacing: 0.08em; }
+.cw-note { font-size: 0.7rem; color: rgba(255,255,255,0.42); margin-top: 0.7rem; line-height: 1.5; }
+.cw-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--red); color: #fff; font-family: 'Unbounded', sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.95rem 2rem; border-radius: 9px; text-decoration: none; position: relative; z-index: 1; transition: transform 0.15s, box-shadow 0.15s; }
+.cw-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,0,29,0.5); }
+.cw-foot { text-align: center; padding: 1.4rem 0 0; font-size: 0.66rem; color: var(--muted); line-height: 1.6; }
+.btn-restart { display: inline-flex; align-items: center; gap: 0.45rem; background: transparent; border: 1.5px solid #ccc; color: var(--muted); font-family: 'Unbounded', sans-serif; font-size: 0.56rem; font-weight: 700; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; margin-top: 1rem; transition: border-color 0.15s, color 0.15s; }
+.btn-restart:hover { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">ШКОЛА<br><span>АЛЕКСАНДРЫ САМОРОДОВОЙ</span></div>
+  <div class="hdr-prog">
+    <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-txt" id="ptxt">0 / 12</div>
+  </div>
+</div>
+
+<div class="intro" id="intro">
+  <div class="intro-box">
+    <div class="intro-tag">Квиз-доказательство · 12 вопросов · ~9 минут</div>
+    <h1>Реклама:<br>почему <span>нет профессии</span><br>мощнее</h1>
+    <p>12 вопросов и реальные цифры, после которых вы иначе посмотрите на эту профессию. Данные из отчётов АРИР, АКАР, Росстата — и факты из истории, которых не знают почти все. Проверьте, где на самом деле деньги.</p>
+    <div class="intro-stats">
+      <div><div class="isv">1,569 трлн ₽</div><div class="isl">рынок рекламы<br>России, 2025</div></div>
+      <div><div class="isv">+28%</div><div class="isl">рост за год —<br>при ВВП всего +1%</div></div>
+      <div><div class="isv">×6</div><div class="isl">больше, чем весь<br>кинорынок страны</div></div>
+    </div>
+    <button class="btn-start" onclick="goToRoles()">Начать квиз →</button>
+    <div class="intro-note">Это не экзамен. Это 9 минут, после которых захочется быть частью этой профессии.</div>
+  </div>
+</div>
+
+<!-- ROLE SELECT -->
+<div class="role-wrap" id="roleWrap">
+  <div class="role-h">Прежде чем начать — <span>кто ты сейчас?</span></div>
+  <div class="role-sub">Цифры про рынок увидят все одинаковые. А выводы будут под тебя — выбери, кто ты, и после каждого вопроса получишь вывод под свою ситуацию.</div>
+  <div class="role-grid">
+    <div class="role-card" onclick="selectRole('novice')"><div class="role-ic">🌱</div><div class="role-tx"><b>Новичок</b><span>Только присматриваюсь к профессии</span></div></div>
+    <div class="role-card" onclick="selectRole('buyer')"><div class="role-ic">🛒</div><div class="role-tx"><b>Закупщик рекламы</b><span>Закупаю рекламу у блогеров</span></div></div>
+    <div class="role-card" onclick="selectRole('seller')"><div class="role-ic">💼</div><div class="role-tx"><b>Продажник рекламы</b><span>Продаю рекламу и размещения</span></div></div>
+    <div class="role-card" onclick="selectRole('smm')"><div class="role-ic">📱</div><div class="role-tx"><b>SMM-специалист</b><span>Веду соцсети и контент</span></div></div>
+    <div class="role-card" onclick="selectRole('marketer')"><div class="role-ic">🎯</div><div class="role-tx"><b>Маркетолог</b><span>Работаю со стратегией и продвижением</span></div></div>
+    <div class="role-card" onclick="selectRole('producer')"><div class="role-ic">🎬</div><div class="role-tx"><b>Продюсер / эксперт / блогер</b><span>Продвигаю себя и свои продукты</span></div></div>
+  </div>
+</div>
+
+<!-- HOOK -->
+<div class="hook-wrap" id="hookWrap">
+  <div class="hook-box">
+    <div class="hook-tag" id="hookTag">Твой сценарий</div>
+    <div class="hook-tx" id="hookTx"></div>
+    <button class="btn-start" onclick="startFromHook()">Поехали →</button>
+  </div>
+</div>
+
+<div class="quiz-wrap" id="qWrap"><div id="qCont"></div></div>
+
+<!-- ================= FINAL ================= -->
+<div class="final-screen" id="finalScr">
+  <div class="scard">
+    <div class="scirc"><div class="snum" id="sNum">0</div><div class="sden" id="sDen">из 12</div></div>
+    <div class="stit" id="sTit"></div>
+    <div class="ssub" id="sSub"></div>
+  </div>
+
+  <!-- Слой 1: срочность -->
+  <div class="fblock">
+    <div class="fb-tag">Важно знать сейчас</div>
+    <div class="fb-h">18 поток — <span>предпоследний</span></div>
+    <div class="fb-p">Дальше будет только 19-й — последний. И он будет <strong>дороже</strong>. Больше потоков не будет: Александра идёт расти дальше — в маркетинге и в собственных агентствах. Тот, кто заходит сейчас, — заходит на лучших условиях, которые уже не повторятся.</div>
+    <div class="tang">
+      <div class="tang-c now"><div class="tang-em">🍊</div><div class="tang-v">100 ₽</div><div class="tang-l">мандарины вовремя</div></div>
+      <div class="tang-c late"><div class="tang-em">🍊</div><div class="tang-v">600 ₽</div><div class="tang-l">те же — но в сезон ажиотажа</div></div>
+    </div>
+    <div class="fb-p" style="margin-top:0.9rem;margin-bottom:0">Продукт тот же. Обиднее всего — <em>что можно было взять вовремя.</em> С обучением так же: заходишь раньше — берёшь дешевле, ждёшь 19-й — теряешь почти год и платишь больше.</div>
+  </div>
+
+  <!-- Слой 2: искать негде -->
+  <div class="fblock">
+    <div class="fb-tag">Почему именно здесь</div>
+    <div class="fb-h">Такому в рекламе <span>больше не учат нигде</span></div>
+    <div class="fb-p">Вы только что увидели цифрами: сильнее профессии на рынке нет. Но профессия — это половина дела. Вторая половина — <strong>у кого учиться.</strong> И вот что вы не найдёте больше ни в одной школе:</div>
+    <div class="flist">
+      <div class="fitem"><div class="fic">👩‍🏫</div><div class="fit"><strong>Учит лично Александра Самородова</strong> — педагог по образованию + действующий маркетолог с 8-летним стажем + своё агентство. Не кураторы, не ассистенты. Она <span>сама отвечает в чате 24/7</span> и работает на результат каждого.</div></div>
+      <div class="fitem"><div class="fic">🔥</div><div class="fit"><strong>Авторские инструменты, которых нет на рынке.</strong> Программа «два в одном»: маркетинг + реклама, онлайн + офлайн, 10+ способов заработка. Не нужно потом доучиваться где-то ещё — здесь дают всё.</div></div>
+      <div class="fitem"><div class="fic">📜</div><div class="fit"><strong>Диплом о профессиональной переподготовке</strong>, который отображается на Госуслугах. Школа — <span>первая в нише с государственной лицензией.</span> У большинства специалистов на рынке нет никаких подтверждённых квалификаций. У вас — будет.</div></div>
+      <div class="fitem"><div class="fic">🛡️</div><div class="fit"><strong>Ноль возвратов и ноль негативных отзывов за 6 лет.</strong> Ни одного «не подошло», ни одного «плохое качество». Такому уровню доверия на рынке нет аналогов.</div></div>
+      <div class="fitem"><div class="fic">🎁</div><div class="fit"><strong>Благодарности каждого потока — из года в год.</strong> Ученики дарят Александре подарки за обучение поток за потоком, без исключения. За плохое обучение так не благодарят. Это показатель того, как она выкладывается.</div></div>
+      <div class="fitem"><div class="fic">🤝</div><div class="fit"><strong>Чат вакансий школы + комьюнити после обучения.</strong> Вас учат не только профессии, но и как искать клиентов, общаться и закрывать в работу. Александра не бросает — держит учеников при себе.</div></div>
+    </div>
+  </div>
+
+  <!-- Слой 3: кодовое слово -->
+  <div class="cw-card">
+    <div class="cw-h">Хотите зайти в 18 поток <span>на лучших условиях?</span></div>
+    <div class="cw-p">Набор — только для тех, кто решается первым. Чтобы попасть, напишите помощнику Александры кодовое слово:</div>
+    <div class="cw-box">
+      <div class="cw-lbl">Кодовое слово</div>
+      <div class="cw-word" id="cwWord">РЕШАЮСЬ</div>
+      <div class="cw-note" id="cwNote">В ответ пришлём условия участия, стоимость и презентацию 18 потока — её важно посмотреть до конца.</div>
+    </div>
+    <a class="cw-btn" id="cwBtn" href="https://t.me/alina_sevalkina" target="_blank" rel="noopener noreferrer">Написать помощнику «РЕШАЮСЬ» →</a>
+  </div>
+
+  <div class="cw-foot">
+    Школа Александры Самородовой · 18 поток · 2026<br>
+    <button class="btn-restart" onclick="restart()">↺ Пройти квиз ещё раз</button>
+  </div>
+</div>
+
+<script>
+/* Кодовое слово — меняется в одной строке, подставляется автоматически */
+const CODEWORD = "РЕШАЮСЬ";
+
+/* Роли: хук + персональный вывод под каждый вопрос (12) + строка в финал */
+let selectedRole = null;
+const ROLES = {
+  novice: {
+    title:"новичок", short:"новичку",
+    hook:"Ты только присматриваешься — и наверняка думаешь «а вдруг уже поздно» или «всё занято опытными». Сейчас 12 вопросов и голые цифры покажут, почему это не так — и почему тебе стоит войти <b>сразу сильным</b>, а не как все.",
+    notes:[
+      "Ты боишься, что «уже поздно». В профессии, которой 4000 лет и которая всё ещё растёт, поздно не бывает. Позже — да. Поздно — нет.",
+      "Реклама выжила даже в войну. Значит, твой страх «а вдруг не взлетит» — не про рынок. Рынок надёжнее любой офисной работы.",
+      "Пугает нестабильность? Это единственная сфера, которая в кризис не рушится, а рождает новые деньги. Как раз для того, кто хочет опору.",
+      "Ты входишь не в мёртвую нишу, а в рынок, который растёт в 28 раз быстрее экономики. Новичку сегодня достаётся <b>растущий</b> рынок — это удача.",
+      "Тебе кажется, что «все места заняты». Рынок растёт быстрее, чем успевают готовить людей. Мест сейчас больше, чем специалистов.",
+      "Ты можешь войти сразу в самый крупный рынок страны — а не годами пробиваться в кино или фитнес, куда ломятся все.",
+      "Тебя не будут учить одному инструменту и бросать. Тебе дадут <b>всю профессию — и онлайн, и офлайн — с нуля.</b> Ты стартуешь сразу комплексным.",
+      "«А вдруг ИИ всё сделает сам?» — нет. ИИ закрывает лишь мелкую техническую часть, и то под управлением человека, который знает профессию и понимает, какой инструмент нужен клиенту. Именно этому здесь и учат.",
+      "Главное для тебя: ты минуешь потолок, на котором застряли те, кто выучил один инструмент. Ты сразу растёшь как комплексный специалист.",
+      "Тебе не придётся выпрашивать первых клиентов — их миллионы. И тебя научат, как их находить и закрывать.",
+      "Не иди в SMM «на попробовать» — там потолок ~57к. Заходи сразу в комплексного маркетолога, минуя лишние ступени.",
+      "Тебе особенно важно учиться у практика, который даёт профессию целиком и ведёт лично. Здесь Саша разжёвывает каждый инструмент, и ты отрабатываешь его в рабочих тетрадях на реальных задачах — а не просто смотришь уроки. Собирать по кускам — это потерянные годы."
+    ],
+    fin:"Ты можешь войти в профессию сразу сильным — минуя потолок, на котором стоят опытные. Не через год курсов по кусочкам, а целиком и с первого раза."
+  },
+  buyer: {
+    title:"закупщик рекламы", short:"закупщику рекламы",
+    hook:"Ты закупаешь рекламу — и, скорее всего, уже чувствуешь: <b>одна закупка перестала кормить</b>, доход стоит или падает. Дальше цифры покажут, почему дело не в рынке (он растёт), а в одном инструменте — и куда из этого расти.",
+    notes:[
+      "Ты уже в рекламе. Но за 4000 лет её меняли носители — и сейчас идёт очередная смена. Закупка как единственный навык уходит в прошлое.",
+      "Рекламу не остановила даже война — значит, рынок точно не «умирает». Тогда почему клиенты уходят именно от тебя? Не потому что рекламы стало меньше, а потому что она давно шире, чем закупка у блогеров — а ты остался на одном.",
+      "В кризис бюджеты не исчезают — они уходят к тем, кто закрывает всё. Чистый закупщик в кризис теряет первым.",
+      "Рынок вырос на 28% — а твой доход стоит или падает. Вот она, несправедливость: денег в рынок влили почти на треть больше, а до тебя они не дошли. Потому что закупка у блогеров — <b>это уже маленький кусок рынка, а не весь рынок.</b>",
+      "Рынок растёт три года подряд — а ты всё в той же роли «рук»: найти блогера, договориться, разместить, отчёт по охватам. Рост прошёл мимо, потому что деньги ушли к тем, кто ведёт клиенту весь маркетинг, а не одну задачу.",
+      "Рынок рекламы больше кинорынка в 6 раз — денег море. Но с одной закупкой ты упираешься в потолок, и тебе не хватает его на жизнь. Не рынок мал — просто ты снимаешь с этого гиганта одну услугу из десяти.",
+      "Клиенту не нужен специалист, который об офлайн-рекламе даже не слышал и не понимает, как она работает. В период, когда площадки то под запретом, то борются с VPN, и много других нюансов — рекламный специалист не имеет права сидеть только на онлайн-инструментах, это тупо не соответствует реальности.",
+      "Не ИИ забирает твой доход — ИИ вообще делает лишь мелочь и только под управлением человека. Доход забирают маркетологи, которые умеют всё, пока ты умеешь только закупку.",
+      "Вот прямая причина, почему доход стоит: ты умеешь <b>отчёт по охватам, а рынок платит за заявки и продажи.</b> Комиссия за закупку выросла с 10% до 20–30% — но только у тех, кто ведёт весь процесс, а не просто размещает пост.",
+      "Клиентов миллионы — а постоянных набрать не выходит, потому что закупщиков как ты много, а умеешь ты одно. Клиент уходит к тому, кто закрывает всё. Расширь арсенал — и те же клиенты остаются с тобой вдолгую, а не на одну кампанию.",
+      "Ты чувствуешь, что уперся, но не понимаешь, куда расти. Вот куда: из закупщика-«рук» в комплексного маркетолога, который управляет всем процессом клиента. Это выход из потолка исполнителя и <b>×3–5 к доходу.</b>",
+      "Тебе не нужен ещё один курс по закупке. Тебе нужен переход в стратега — вся профессия, от практика, лично."
+    ],
+    fin:"Ты пришёл закупщиком. Выйти можешь комплексным маркетологом, которому один клиент платит как раньше десять. Дело за переходом — и тебе есть у кого его сделать."
+  },
+  seller: {
+    title:"продажник рекламы", short:"продажнику рекламы",
+    hook:"Ты продаёшь рекламу — и уже понимаешь, что на этом свои потребности дальше не вывезешь: с каждым месяцем всё хуже. Твой доход зависит от смены площадок, от решений государства, от настроения блогера — ты <b>первым страдаешь от любой турбулентности</b>. Это уже не полноценная профессия, а посредственный доход, и непонятно, как быть дальше. Сейчас увидишь, куда из этого расти.",
+    notes:[
+      "Классно, что ты специалист рынка, которому тысячи лет. Но за всё это время форматы и виды рекламы менялись без остановки — и сейчас идёт ровно такая же полная смена форматов. Продавать на таком рынке один вид рекламы — это выстрелить себе в колено: рынок стал комплексным, и висеть на одном инструменте больше нельзя.",
+      "Спрос на рекламу вечен. Но клиент всё чаще хочет не место под рекламу у блогера, а результат — а результат сейчас зачастую даёт вообще не реклама у блогера. Поэтому продавать именно рекламу у блогеров становится сложнее год от года.",
+      "Ты думаешь, дело в кризисе — что поэтому доход с продажи рекламы падает или стоит. Но, как видишь, рекламный рынок только растёт. Зарабатывают на нём те, кто даёт клиенту результат — и закупкой рекламы, и массой других маркетинговых инструментов. А связка «блогер — рекламодатель» буксует: это слишком узкая сфера, и колошматить её будет только сильнее. Кризис тут вообще ни при чём.",
+      "Единственная причина, по которой доход падает или стоит на месте, одна: ты специалист слишком узкой сферы, которая и так уходит в небытие. Сам рынок рекламы огромный и вечный — ты умом это понимаешь. Единственный способ выжить на нём и дойти до своих целей — расширить компетенцию так, чтобы она была актуальна современному рынку, а не держалась на одном узком инструменте вроде продажи рекламы.",
+      "Хочешь ты этого или нет, но придётся принять: у функции продажника рекламы нет будущего. При всём уважении к сфере — это даже не профессия, а узкий функционал, ближе к ассистенту. А если спрос на рекламу у блогеров падает, то и ассистент с этой рекламы будет получать меньше. Всё логично.",
+      "Рынок рекламы — крупнейший в стране. Но продажнику с него достаются крохи с барского стола: продажников много, у одного блогера их бывает несколько, а спрос на рекламу у блогеров стал ниже. Конкуренция огромная, дохода почти не остаётся. Дело не в размере рынка — а в том, что ты стоишь в самой узкой и уходящей его точке.",
+      "Твой рост: перестать продавать «место» и начать продавать <b>комплекс — онлайн + офлайн.</b> Это другой чек и другой класс клиентов.",
+      "ИИ не заменит того, кто понимает весь процесс и продаёт результат. Он закрывает лишь мелочь — а решает человек, который знает, что нужно клиенту.",
+      "Хочешь роста дохода? Он у тех, кто продаёт не инструмент, а результат. А для этого надо <b>знать всю рекламу</b>, а не только уметь её продавать.",
+      "Ты думаешь, что клиентов стало меньше — и от этого доход хуже, и найти их тяжелее. Но дело не в этом: ты предлагаешь услугу, которая на рынке уже не актуальна. Любой узкий функционал рано или поздно уходит в небытие. А когда ты знаешь весь комплекс маркетинга и рекламы, умеешь работать и со стороны рекламодателя, и со стороны блогера, даёшь результат любому клиенту онлайн и офлайн — у тебя просто нет возможности не заработать на рынке, где каждый бизнес нуждается в продвижении.",
+      "Очень важный смысл. Профессия SMM сама по себе умирает: SMM-специалист без знаний маркетинга и рекламы по сути не нужен ни одному бизнесу. А теперь смотри — у SMM изначально функционал куда шире, чем у продажника рекламы. Сравни. Если даже SMM рынку не нужен, то какова вероятность, что рынку нужен продажник рекламы — и что на этом можно разбогатеть или хотя бы закрыть базовые потребности? Нулевая.",
+      "Тебе не нужна ещё одна техника продаж — тебе нужна вся профессия целиком. Потому что у функции продажника рекламы будущего нет: рынок продвижения больше никогда не будет крутиться только вокруг рекламы у блогеров. Единственный выход — стать тем, кто владеет всем комплексом маркетинга и даёт клиенту результат. Именно этому здесь учат лично, а не одному узкому инструменту."
+    ],
+    fin:"Ты умеешь продавать. Добавь к этому всю профессию — и будешь продавать не место, а результат, по совсем другому чеку."
+  },
+  smm: {
+    title:"SMM-специалист", short:"SMM-специалисту",
+    hook:"Ты ведёшь соцсети — и, честно, уже упёрся. Клиент требует продаж и результата, а ты можешь дать контент и охваты — но не влияешь на его деньги. Работаешь с утра до ночи, клиенты за копейки дерут три шкуры, ты близок к выгоранию, а доход не растёт. И где-то внутри уже понимаешь: с профессией идут большие перемены, и одному «вести аккаунт» приходит конец. Сейчас увидишь цифрами — почему, и какой единственный выход.",
+    notes:[
+      "Реклама живёт 4000 лет — а «вести аккаунт» появилось лет пятнадцать назад и уже устаревает. Соцсети — всего лишь один носитель вечного рынка, а носители сменяются. Профессия, завязанная на один инструмент, долго не живёт. Ты и сам чувствуешь: с SMM идут большие перемены, и одному ведению аккаунта приходит конец.",
+      "Рекламу не остановила даже война — вечен сам рынок рекламы. Но вечен именно рынок, а не функция «постить и оформлять». Реклама будет всегда, а отдельно взятое ведение аккаунта дешевеет год от года. Ты держишься за инструмент, а надёжна только сама профессия — маркетинг.",
+      "В кризис бизнес первым режет тех, кто не приносит денег напрямую. SMM-специалист как раз здесь: клиент хочет продажи и заявки, а ты даёшь контент и охваты и не влияешь на его выручку. Пока ты не про деньги клиента — ты <b>первый на сокращение.</b>",
+      "Рынок рекламы вырос на 28% — а зарплата SMM стоит: новичок 30–50К, потолок исполнителя 100–150К. Почему? В международном опросе 3500+ маркетологов SMM третий год подряд называют <b>самым переоценённым навыком</b> — он обошёл даже ИИ. Рынок пухнет от денег, а «вести аккаунт» ценится всё дешевле.",
+      "Рынок растёт три года подряд — и ровно те же три года SMM признают самым переоценённым навыком, а самым <b>недооценённым — стратегию</b>, то есть маркетинг. Улавливаешь? Деньги идут в рынок, но мимо тех, кто просто ведёт соцсети, — и прямо к тем, кто владеет маркетингом.",
+      "Рынок рекламы в 6 раз больше кинорынка — денег море. А ты работаешь с утра до ночи, клиенты за копейки дерут три шкуры, и ты близок к выгоранию. Не потому что рынок беден — а потому что «вести аккаунт» с этого гиганта оплачивается по нижней планке. Больше работать — не выход, ты уже на пределе.",
+      "Клиенту не нужен просто «человек для соцсетей». Ему нужен результат — а результат сегодня собирается из онлайна и офлайна вместе. Пока ты умеешь только контент в паре сетей, ты закрываешь клиенту крошечный кусочек — за него и платят крошечно. Платят за весь маркетинг в целом.",
+      "ИИ уже забирает именно твою рутину — тексты постов, картинки, ответы в комментариях. Сам он делает лишь мелочь под управлением человека, но эту мелочь — оформление и постинг — заберёт первой. Ценным останется не тот, кто оформляет, а тот, кто знает маркетинг и решает, как принести клиенту результат в деньгах. Без глубоких и практических знаний маркетинга и рекламы это невозможно.",
+      "Вот почему доход не растёт: бизнес платит за деньги, а не за лайки. Ты не влияешь на продажи клиента — значит, и платить тебе больше не за что. Доход растёт только у того, кто приносит клиенту выручку. А это уже не SMM — это маркетинг в рекламе.",
+      "Ты думаешь: чтобы вырасти, надо набрать больше клиентов или собрать своё агентство. Но клиенты за небольшие деньги дерут три шкуры, а агентство, которое не приносит клиенту результата, рынку не нужно. Вширь не вырасти — упираешься в тот же потолок. Расти можно только вверх: в маркетинг, где ты влияешь на деньги.",
+      "Смотри прямо: профессия «просто SMM» умирает — специалист без маркетинга и рекламы по сути не нужен ни одному бизнесу. У тебя два пути: остаться тем, кого рынок назвал самым переоценённым, и дальше выгорать за 50–70К — или добрать маркетинг и рекламу и стать тем, за кем охотятся и кому платят за результат. <b>Третьего нет.</b>",
+      "Ты уже понял: остаться SMM — тупик, единственный рост — уйти в маркетинг в сфере рекламы, глубоко. Не ещё один курс по сторис и рилс, а вся профессия целиком: и маркетинг, и реклама, онлайн и офлайн — чтобы приносить клиенту деньги."
+    ],
+    fin:"Остаться в SMM — это тупик и выгорание за копейки. Единственный рост — уйти в маркетинг в сфере рекламы. Здесь ты забираешь всю профессию целиком, и потолок исчезает."
+  },
+  marketer: {
+    title:"маркетолог", short:"маркетологу",
+    hook:"Ты уже маркетолог — и это не про «войти в профессию», а про то, что рынок под тобой поменялся. Бизнес в кризис режет бюджеты и больше не платит за красивые стратегии на бумаге: ему нужен тот, кто приносит результат в деньгах — своими руками, а не «наймите ещё десять человек». А маркетингу учат в основном голой теории. Сейчас увидишь цифрами, почему теоретик-маркетолог обесценивается — и что делает тебя незаменимым.",
+    notes:[
+      "Маркетингу тысячи лет, и он вечен — но «маркетолог, который только придумывает стратегию» уходит в прошлое так же, как ушли десятки форматов до него. Рынок всегда платил не за идею, а за результат. Сегодня — тем более: за того, кто эту стратегию ещё и воплощает руками.",
+      "Рынок рекламы пережил даже войну — спрос на маркетинг вечен. Но вечен спрос на тех, кто приносит бизнесу деньги, а не на «маркетологов вообще» с базовым набором. Теория без практики не спасала никогда — и сейчас не спасёт.",
+      "Правда 2026-го: в кризис бизнес режет бюджеты и первым убирает маркетолога, который только придумывает стратегию, а реализовать её должны ещё десять подрядчиков. Зачем платить тому, на кого сливаешь деньги без гарантий? Оставляют одного — того, кто <b>сам приносит результат в деньгах.</b>",
+      "Рынок вырос на 28% — но эти деньги идут не к «маркетологам вообще». Бизнес теперь оценивает маркетинг как бизнес-функцию: каждый канал обязан давать измеримый эффект в деньгах, иначе его отключают. Платят тому, кто связывает маркетинг с прибылью — а не с лайками и красивыми презентациями.",
+      "Три года рынок растёт — и три года «маркетологов» всё больше, а сильных всё так же единицы. Разница одна: одни знают теорию, другие умеют руками — реклама, продвижение, аналитика, инструменты, которых ещё почти никто не применяет. Доход растёт только у вторых.",
+      "Рынок в 6 раз больше кинорынка — денег огромно. Но теоретик-маркетолог снимает с него крохи: он умеет думать, но не умеет делать, и даже с подрядчиками ему тяжело — он не понимает, что они делают. А кто владеет всем сам — забирает большие чеки: клиенту нужен результат, а не совещание.",
+      "Рынок меняется, и клиенту нужен не «мозг операции», а человек-оркестр: голова, руки и ноги сразу — и онлайн, и офлайн. Схема «один придумал, другие реализуют» умерла вместе с дешёвыми деньгами. Незаменим тот, кто в комплексе доводит до результата <b>сам.</b>",
+      "ИИ уже пишет стратегии, тексты и планы не хуже среднего маркетолога — за минуты, под управлением человека. Значит, «маркетолог-теоретик» под ударом первым. Ценным останется тот, кто умеет то, что ИИ не сделает: руками принести клиенту результат в деньгах через рекламу и продвижение.",
+      "Хочешь роста дохода? Бизнес в 2026-м платит за одно — за деньги в кассе. Не за стратегию, не за лиды, не за отчёт. Маркетолог, который сам приносит выручку и не тянет за собой десять подрядчиков, становится <b>самым незаменимым сотрудником</b> — и ему готовы платить за всё.",
+      "Клиент есть у каждого бизнеса — всем нужно продвижение. Но в кризис никто не наймёт того, кто говорит «наймите ещё этих и этих, и то не факт». Наймут того, кто закрывает всё сам и отвечает за результат. Знаешь весь комплекс маркетинга и рекламы, онлайн и офлайн — у тебя просто нет шанса не заработать.",
+      "«Маркетолог вообще» — с одной стратегией и без рук — сегодня посредственность, каких на рынке тысячи. Сильный — это маркетолог в сфере рекламы: и стратег, и практик, знает рекламу вглубь и делает результат сам. Разница между ними — это разница между «сливаю бюджеты» и «незаменим».",
+      "Тебе не нужно очередное «повышение квалификации» и не нужна ещё одна порция теории — большинство обучений по маркетингу именно такие: красивые и бесполезные для результата клиента. Тебе нужна практическая профессия маркетолог в сфере рекламы: работающие сейчас инструменты, реклама вглубь, реализация своими руками. Только так перестаёшь быть посредственным — и такому учат здесь."
+    ],
+    fin:"«Маркетолог вообще» с одной теорией в кризис обесценивается — за него больше не платят. Маркетолог в сфере рекламы, который приносит результат в деньгах своими руками, незаменим. Тебе — только туда, другого пути рынок уже не оставил."
+  },
+  producer: {
+    title:"эксперт / блогер", short:"эксперту / блогеру",
+    hook:"Ты продвигаешь себя, свои продукты или проект — и, скорее всего, уже устал сливать деньги на подрядчиков, которые кивают друг на друга, а результата нет. Реклама то под запретом, то площадки лихорадит, запуски идут слабее, а ты не понимаешь почему — потому что не контролируешь то, за что платишь. Сейчас увидишь, почему так — и как перестать зависеть от кого-либо.",
+    notes:[
+      "Продвигать себя и свои продукты люди начали ещё 4000 лет назад — это вечно. Только сейчас ты платишь за это другим и не понимаешь, за что именно. А носители всё время меняются: что работало в прошлом году — уже не работает. Кто не разбирается сам, всегда в хвосте.",
+      "Внимание аудитории — рынок, который не умирает даже в войну. Но пока ты не владеешь продвижением сам, ты зависишь от подрядчиков и площадок и теряешь на каждом их провале. Зависеть в вечном рынке от чужих рук — значит не управлять собственным делом.",
+      "В кризис выживают проекты, которые умеют привлекать аудиторию сами, а не только через дорогих подрядчиков. Когда бюджет сжимается, ты либо понимаешь, куда идёт каждый рубль на продвижение, либо режешь его вслепую и теряешь продажи. Контроль — это выживание.",
+      "Рынок продвижения вырос на 28% — денег и внимания там всё больше. Вопрос один: ты ловишь этот рост сам или дальше отдаёшь его тем, кто умеет то, чего не умеешь ты? Пока не владеешь маркетингом — растёт чужой доход с твоего проекта, а не твой.",
+      "Три года рынок растёт, окно открыто. Но реклама у блогеров в одних сетях под запретом, площадки лихорадит — и подрядчики уже не вывозят на старых схемах. Освоив продвижение сам, ты качаешь свой проект на растущем рынке и не зависишь от того, кто и куда сегодня «умеет лить».",
+      "Рынок рекламы в 6 раз больше кинорынка — а ты как эксперт уже на нём. Только пока ты отдаёшь деньги подрядчикам, которые часто не приносят результата, ты финансируешь чужой бизнес вместо своего. Взяв инструменты в свои руки, ты перестаёшь сливать бюджет и растёшь сам.",
+      "Тебе нужен <b>весь арсенал — и онлайн, и офлайн</b>, чтобы продвигать себя без потолка и без посредников. Когда одну площадку прикрывают, зависимый эксперт встаёт, а тот, кто владеет всем, просто перекладывает бюджет в другой канал. Свобода — это когда ты не привязан ни к одной сети и ни к одному подрядчику.",
+      "ИИ не заменит твоё лицо, смысл и экспертность — это твоё, а сам он делает лишь мелочь под управлением человека. Но реклама и продвижение вокруг тебя — то, за что ты сейчас переплачиваешь подрядчикам и что можешь контролировать сам, если поймёшь, как это работает. Иначе так и будешь платить за то, чего не понимаешь.",
+      "Каждый рубль, что ты отдаёшь подрядчику за то, чего сам не понимаешь, — это твой недозаработок и риск слить бюджет впустую. А когда ты знаешь маркетинг, ты либо делаешь сам, либо контролируешь исполнителя и не платишь за воздух. Это прямые деньги и полный контроль над проектом.",
+      "Твоя аудитория — те же миллионы. Управляя продвижением сам, ты растишь охваты и продажи, не завися ни от кого. А ещё это отдельный доход: понимая маркетинг в рекламе, ты можешь не только качать свой проект, но и продвигать другие — клиентов с теми же болями, что были у тебя.",
+      "Тебе не нужен один подрядчик-SMM, который ведёт тебе сторис. Тебе нужно самому понимать весь маркетинг и рекламу — иначе тобой управляют те, кому ты платишь, и ты никогда не знаешь, где тебя ведут не туда. Разница между зависимым экспертом и хозяином своего продвижения — в этих знаниях.",
+      "Тебе важно освоить профессию целиком — маркетинг в сфере рекламы, — чтобы перестать зависеть от исполнителей, не сливать бюджет и масштабировать проекты самому. Не набор разрозненных курсов, а вся система: стратегия, реклама, продвижение онлайн и офлайн. Именно это здесь и дают."
+    ],
+    fin:"Пока ты не владеешь продвижением сам — ты зависишь от подрядчиков, площадок и чужого настроения и сливаешь на это деньги. Освой маркетинг в сфере рекламы — и ты перестаёшь зависеть от кого-либо, контролируешь каждый рубль и растишь свои проекты сам."
+  }
+};
+
+const Q = [
+{
+  q:"Когда появилась первая реклама в истории человечества?",
+  sub:"Выберите наиболее близкий ответ",
+  opts:["В XIX веке — с появлением первых газет","В XV веке — после печатного станка","Ещё до нашей эры — в Древнем Египте и Греции","В XX веке — с появлением телевидения"],
+  c:2, vok:"Именно! Реклама старше, чем вы думаете", vno:"На самом деле реклама появилась гораздо раньше",
+  body:`<div class="ititle">📜 4000 лет непрерывной истории</div>
+<div class="itext">Реклама родилась вместе с торговлей. <strong>Первые рекламные тексты найдены в Древнем Египте</strong> — за 2000 лет до нашей эры. В Помпеях найдено более 3000 рекламных надписей — вывесок, объявлений, граффити. В Древней Греции глашатаи ходили по площадям и рекламировали товары вслух.</div>
+<div class="igrid">
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Acropolis_from_the_west.jpg/320px-Acropolis_from_the_west.jpg" onerror="this.style.height='0'"><div class="icap">Древняя Греция — глашатаи и вывески, ~500 до н.э.</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pompeii_-_Street_-_Via_dell%27Abbondanza.jpg/320px-Pompeii_-_Street_-_Via_dell%27Abbondanza.jpg" onerror="this.style.height='0'"><div class="icap">Помпеи, I в. н.э. — вывески и реклама на стенах города</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/240px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg" onerror="this.style.height='0'"><div class="icap">1472 — первое печатное объявление в Англии</div></div>
+</div>
+<div class="tl">
+  <div class="tli"><div class="tly">~2000 до н.э.</div><div class="tlf">Египет: рекламные тексты на стелах — объявления о продаже товаров</div></div>
+  <div class="tli"><div class="tly">I в. н.э.</div><div class="tlf">Греция, Рим, Помпеи: глашатаи, вывески, граффити-реклама. Более 3000 надписей в одних Помпеях</div></div>
+  <div class="tli"><div class="tly">1440–1472</div><div class="tlf">Печатный станок Гутенберга. Первое печатное объявление в Англии</div></div>
+  <div class="tli"><div class="tly">XVIII в.</div><div class="tlf">Россия, «Ведомости» Петра I — первая печатная реклама в стране</div></div>
+  <div class="tli"><div class="tly">XX–XXI вв.</div><div class="tlf">Радио → ТВ → интернет → блогеры → AI. Каждый новый носитель рождает новый рекламный рынок</div></div>
+</div>
+<div class="sc"><div class="sc-t">4000 лет реклама переживала <span>войны, кризисы, революции и смену всех технологий.</span><br><br>Ни один айтишник, ни один юрист, ни один врач не работает в отрасли, которой <span>4 тысячи лет — и которая до сих пор растёт двузначными темпами.</span><br><br>Какая ещё профессия может этим похвастаться?</div></div>
+<div class="src">📚 marketing-course.ru / e-xecutive.ru / exiterra.ru</div>`
+},
+{
+  q:"Останавливалась ли реклама во время Второй мировой войны?",
+  sub:"Как вы думаете — исчезает ли рекламный рынок в самый тяжёлый кризис?",
+  opts:["Да — компаниям было не до рекламы","Была только государственная пропаганда","Нет — шла и коммерческая, и государственная, объём даже рос","Реклама появилась только после войны, в 50-е"],
+  c:2, vok:"Верно! Даже война не останавливает рекламу", vno:"На самом деле всё наоборот",
+  body:`<div class="ititle">⚔️ Реклама не остановилась даже в войну</div>
+<div class="itext">Во время Второй мировой государственная пропаганда шла <strong>параллельно с огромным объёмом коммерческой рекламы</strong>. Пока существует бизнес — существует реклама. Компании не сворачивались — они меняли месседж и захватывали внимание.</div>
+<div class="igrid">
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Rosie_the_Riveter_%28Westinghouse_poster%2C_small%29.jpg/240px-Rosie_the_Riveter_%28Westinghouse_poster%2C_small%29.jpg" onerror="this.style.height='0'"><div class="icap">США, 1943 — Westinghouse. Коммерческий бренд + патриотика</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/RIAN_archive_887721_Rosta_windows.jpg/240px-RIAN_archive_887721_Rosta_windows.jpg" onerror="this.style.height='0'"><div class="icap">СССР — «Окна РОСТА»: Маяковский, прообраз нативной рекламы</div></div>
+</div>
+<div class="itext"><strong>Coca-Cola</strong> в 1941-м пообещала бутылку за 5 центов каждому военнослужащему США — где бы он ни был, и за годы войны открыла <em>64 разливочных завода по миру</em>. Ford, P&G, General Motors рекламу не прекращали — переключили её на военную тему и укрепили бренды.</div>
+<div class="bquote">Государственная пропаганда — инструмент государства. Коммерческая реклама — инструмент бизнеса. Оба существовали всегда, даже в самые тяжёлые времена. Именно с коммерческой рекламой мы и работаем.</div>
+<div class="sc"><div class="sc-t">В периоды турбулентности — как сейчас — <span>объём рекламы не падает. Он перераспределяется.</span><br><br>Россия 2022–2025 это доказала: западные бренды ушли → их место заняли российские → <span>рынок не просто выстоял, а вырос.</span></div></div>
+<div class="src">📚 историческая хроника / marketing-course.ru</div>`
+},
+{
+  q:"Что происходит с рекламой во время экономических кризисов?",
+  sub:"Посмотрим на реальную динамику 2008, 2020 и 2022 годов",
+  opts:["Рынок обнуляется","Проседает временно, но восстанавливается быстрее других отраслей","Только растёт, кризисы её не касаются","Кризисы вообще не влияют на рекламу"],
+  c:1, vok:"Именно так работает этот рынок", vno:"Истина посередине — и она важнее крайностей",
+  body:`<div class="ititle">🚀 Кризис не убивает рекламу — он создаёт новые инструменты</div>
+<div class="itext">В 2020-м общий рынок слегка просел, но <strong>цифровая реклама выросла даже в год пандемии</strong>. COVID не убил рекламу — он показал, что без неё экономика не работает, и в разы ускорил переход в digital.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Инфлюенс-маркетинг 2020</div><div class="bt"><div class="bf g" data-w="58"></div></div><div class="bv">+35%</div></div>
+  <div class="bi"><div class="bl">Digital-рынок 2021</div><div class="bt"><div class="bf g" data-w="83"></div></div><div class="bv">+30%</div></div>
+  <div class="bi"><div class="bl">Рынок РФ 2023</div><div class="bt"><div class="bf g" data-w="83"></div></div><div class="bv">+30%</div></div>
+</div>
+<div class="itext"><strong>Каждый кризис рождает новые площадки:</strong> 2008 — соцсети стали рекламными, 2020 — взлетел TikTok и инфлюенс-маркетинг, 2022 — Telegram, ВКонтакте и Яндекс забрали бюджеты ушедших платформ. <em>Кто первым осваивает новое — зарабатывает больше всех.</em></div>
+<div class="sc"><div class="sc-t">Кризисы не убивают рекламу.<br><span>Они создают новые инструменты и новые деньги.</span><br><br>Так было всегда. Так будет и дальше — <span>вопрос только в том, кто успеет.</span></div></div>
+<div class="src">📚 DataReportal Digital 2025 / influencermarketinghub.com</div>`
+},
+{
+  q:"Насколько вырос рынок рекламы России за 2025 год?",
+  sub:"Данные АРИР — Ассоциации развития интерактивной рекламы",
+  opts:["Упал на 10% из-за санкций","Остался на месте — нулевой рост","Вырос на 28% и достиг 1,569 триллиона рублей","Вырос на 3–5%, слабая динамика"],
+  c:2, vok:"Верно! И это на фоне почти стоящей экономики", vno:"Реальность гораздо мощнее",
+  body:`<div class="ititle">🇷🇺 +28% за год — при росте ВВП всего +1%</div>
+<div class="itext">По данным <strong>АРИР</strong>, объём российского рынка рекламы и продвижения по итогам 2025 года составил <em>1,569 трлн рублей</em> — это на <em>28% больше</em>, чем годом раньше. А теперь контраст, который всё объясняет:</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">+28%</div><div class="sbl">рост рынка рекламы РФ за 2025 (АРИР)</div></div>
+  <div class="sbox"><div class="sbv">+1%</div><div class="sbl">рост ВВП России за 2025 (Росстат)</div></div>
+  <div class="sbox"><div class="sbv">×28</div><div class="sbl">рынок рос быстрее всей экономики</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem">Вся страна почти стояла на месте — а рынок рекламы прибавил почти треть. Деньги в экономике не пропадают: <strong>они перетекают туда, где умеют привлекать клиентов.</strong> То есть — в рекламу.</div>
+<div class="asq">
+  <div class="asqt">Я не просто так ращу вас универсальными и сильнейшими специалистами, которые умеют работать с любой онлайн- и офлайн-рекламой — потому что я знаю, куда развивается рынок и где ваши деньги.</div>
+  <div class="asqa">Александра Самородова</div>
+</div>
+<div class="sc"><div class="sc-t">Реклама растёт <span>в 28 раз быстрее, чем вся экономика страны.</span><br><br>Это значит одно: <span>деньги стягиваются в эту профессию — а не уходят из неё.</span></div></div>
+<div class="src">📚 АРИР 2025 / Росстат 2025</div>`
+},
+{
+  q:"Это разовый всплеск — или рынок растёт стабильно?",
+  sub:"Посмотрим на три года подряд по данным АРИР",
+  opts:["Разовый скачок, дальше просядет","Рынок стагнирует уже несколько лет","Растёт три года подряд — и с каждым годом всё быстрее","Данных за прошлые годы нет"],
+  c:2, vok:"Верно! Рынок не просто большой — он ускоряется", vno:"На самом деле рост идёт стабильно, год за годом",
+  body:`<div class="ititle">📈 Три года роста подряд — по нарастающей</div>
+<div class="itext">Это не случайный год. Рынок рекламы и продвижения России растёт <strong>третий год подряд</strong>, и каждый следующий год — сильнее предыдущего:</div>
+<div class="drow">
+  <div class="bi"><div class="bl">2023</div><div class="bt"><div class="bf" data-w="51"></div></div><div class="bv">807 млрд ₽</div></div>
+  <div class="bi"><div class="bl">2024 (+53%)</div><div class="bt"><div class="bf y" data-w="79"></div></div><div class="bv">1,236 трлн ₽</div></div>
+  <div class="bi"><div class="bl">2025 (+28%)</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">1,569 трлн ₽</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem">За два года рынок вырос почти <em>вдвое</em>. И это только «реклама и продвижение» по АРИР. Если брать <strong>весь рынок маркетинговых коммуникаций</strong> — он в 2025 году превысил <em>2,4 трлн рублей</em> (по данным АКАР).</div>
+<div class="itext"><strong>Что это значит для вас:</strong> вы входите не в стагнирующую сферу, где нужно отвоёвывать место, а в рынок на подъёме, где <em>спрос на специалистов растёт быстрее, чем их успевают готовить.</em></div>
+<div class="sc"><div class="sc-t">Рынок рекламы растёт <span>каждый год — и всё быстрее.</span><br><br>Войти сейчас — значит оказаться <span>в начале кривой роста, а не в её конце.</span></div></div>
+<div class="src">📚 АРИР 2023–2025 / АКАР 2025 (маркетинговые коммуникации)</div>`
+},
+{
+  q:"Что больше — весь российский кинорынок или реклама?",
+  sub:"Сравним рекламу с отраслями, которые кажутся «большими»",
+  opts:["Кино, конечно, больше — это же индустрия","Они примерно равны","Реклама больше — примерно в 6 раз","Больше всех рынок фитнеса"],
+  c:2, vok:"Именно! Разрыв колоссальный", vno:"Реклама больше, чем принято думать — в разы",
+  body:`<div class="ititle">🆚 Реклама против «больших» индустрий России</div>
+<div class="itext">Когда говорят «большая индустрия» — представляют кино, фитнес, шоу-бизнес. Но вот реальные масштабы рынков России рядом с рекламой:</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Реклама и продвижение</div><div class="bt"><div class="bf" data-w="100"></div></div><div class="bv">1,569 трлн</div></div>
+  <div class="bi"><div class="bl">Кинорынок</div><div class="bt"><div class="bf b" data-w="16"></div></div><div class="bv">~250 млрд</div></div>
+  <div class="bi"><div class="bl">Фитнес-индустрия</div><div class="bt"><div class="bf p" data-w="14"></div></div><div class="bv">~217 млрд</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem">Рынок рекламы <strong>больше всего кинорынка страны примерно в 6 раз</strong> и больше фитнес-индустрии в 7 раз. Он крупнее их обоих — <em>вместе взятых — в три с лишним раза.</em></div>
+<div class="bquote">Пока миллионы людей мечтают «попасть в кино» или строят карьеру в фитнесе, самый большой и быстрорастущий рынок остаётся тем, о котором почти не говорят как о профессии. А зря.</div>
+<div class="sc"><div class="sc-t">Самый крупный рынок в стране — <span>не тот, о котором все мечтают.</span><br><br>А тот, в который <span>почти никто осознанно не идёт как в профессию.</span> Это и есть ваша фора.</div></div>
+<div class="src">📚 АРИР 2025 / отраслевые оценки рынков кино и фитнеса РФ</div>`
+},
+{
+  q:"Офлайн-реклама умирает или растёт?",
+  sub:"Многие уверены, что digital убил всё «традиционное». Проверим",
+  opts:["Умирает — все бюджеты ушли в интернет","Стагнирует, но пока держится","Растёт — цифровые конструкции в РФ дали +82% за год","Офлайн-рекламы уже не существует"],
+  c:2, vok:"Верно! Офлайн не умер — он переизобрёл себя", vno:"На самом деле офлайн переживает ренессанс",
+  body:`<div class="ititle">🏙️ «Смерть офлайна» сильно преувеличена</div>
+<div class="itext">По данным GWI, <em>73% интернет-пользователей</em> по-прежнему узнают о новых брендах через традиционные медиа — ТВ, наружку, радио. Офлайн формирует доверие, которого digital не даёт. А цифровая наружка и вовсе взлетела.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">+82%</div><div class="sbl">рост цифровых рекламных конструкций в РФ за год</div></div>
+  <div class="sbox"><div class="sbv">73%</div><div class="sbl">людей узнают бренды через офлайн-каналы</div></div>
+  <div class="sbox"><div class="sbv">×2–3</div><div class="sbl">во столько дороже спец, который умеет и онлайн, и офлайн</div></div>
+</div>
+<div class="asq">
+  <div class="asqt">Вам все хотят продавать только онлайн-инструменты, потому что это просто. Но в 2026 году это не профессионал, если он работает только в паре соцсетей. Это дилетант, который боится любых изменений. Когда вы уверенно управляете любым рекламным процессом — вы востребованы и высокооплачиваемы.</div>
+  <div class="asqa">Александра Самородова</div>
+</div>
+<div class="sc"><div class="sc-t">Мне всё равно, что происходит в мире и что говорят про кризис.<br><br>Я обучаю вас <span>и онлайн-, и офлайн-рекламе</span> — поэтому вы закрываете любого клиента под любую задачу. <span>Нет ни одного инструмента, которым вы не владеете.</span><br><br>Вы работаете комплексно — а значит, вы нужны <span>всегда и всем.</span> В любой ситуации на рынке.</div></div>
+<div class="src">📚 АКАР 2024–2025 / DataReportal (GWI)</div>`
+},
+{
+  q:"Заменит ли искусственный интеллект специалиста по рекламе?",
+  sub:"Главный страх последних лет — разберём честно",
+  opts:["Да, ИИ скоро заменит всех","ИИ уже забрал большую часть работы","Нет — ИИ закрывает лишь малую часть, и только под управлением того, кто знает профессию","Реклама вообще не связана с ИИ"],
+  c:2, vok:"Верно. Решает человек, который знает, что применить под клиента", vno:"На самом деле всё решает специалист, а не программа",
+  body:`<div class="ititle">🤖 ИИ не выбирает стратегию — это делает человек</div>
+<div class="itext">В рекламе ИИ способен закрыть <strong>лишь малую, техническую часть</strong> — и то только тогда, когда им управляет человек, который знает профессию: понимает цель клиента и решает, <em>какой инструмент под неё применить</em>. Сам по себе ИИ не выберет стратегию, не соберёт комплекс, не отвечает за бюджет и результат клиента. Всё это — на специалисте.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">+16,4%</div><div class="sbl">рост спроса на маркетинговых специалистов за год</div></div>
+  <div class="sbox"><div class="sbv">+17%</div><div class="sbl">рост медианных зарплат в маркетинге за год</div></div>
+  <div class="sbox"><div class="sbv">+25%</div><div class="sbl">рост доходов digital-фрилансеров за год</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem">Если бы ИИ вытеснял специалистов — спрос и зарплаты падали бы. Они <em>растут</em>. Потому что рынок платит не за программу, а за <strong>того, кто знает, что и зачем делать под задачу клиента.</strong></div>
+<div class="sc"><div class="sc-t">ИИ — это в лучшем случае <span>маленькая функция под управлением профессионала.</span><br><br>Без человека, который знает профессию и понимает, какой инструмент нужен клиенту, — <span>он бесполезен.</span></div></div>
+<div class="src">📚 wewannamarketing + hh.ru 2024–2025</div>`
+},
+{
+  q:"Сколько зарабатывают в рекламе — и растёт ли доход каждый год?",
+  sub:"Данные hh.ru, ADPASS, Cossa — реальный рынок труда",
+  opts:["Профессия невысоко оплачивается, потолок низкий","Чем больше инструментов знаешь — тем выше доход, и он растёт каждый год","Все зарабатывают одинаково","Доходы падают"],
+  c:1, vok:"Верно! Потолка фактически нет", vno:"Реальная картина совсем другая",
+  body:`<div class="ititle">💼 Чем шире арсенал — тем дальше от потолка</div>
+<div class="itext">SMM-специалист владеет одним инструментом. Комплексный маркетолог управляет всем рекламным процессом клиента: онлайн-площадки, блогеры, офлайн, стратегия, аналитика. <em>Клиент платит не за инструмент — он платит за результат.</em> И разрыв в доходе огромный:</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Знает 1 инструмент</div><div class="bt"><div class="bf b" data-w="22"></div></div><div class="bv">базовый</div></div>
+  <div class="bi"><div class="bl">Знает 2–3 инструмента</div><div class="bt"><div class="bf b" data-w="45"></div></div><div class="bv">×2</div></div>
+  <div class="bi"><div class="bl">Онлайн + офлайн</div><div class="bt"><div class="bf y" data-w="70"></div></div><div class="bv">×3–4</div></div>
+  <div class="bi"><div class="bl">Комплексный маркетолог</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">×5–7</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem"><strong>И доход растёт с каждым годом.</strong> Комиссия за закупку рекламы в 2021 году была ~10% от бюджета, в 2025-м — уже <em>20–30%</em>. За четыре года — втрое. Потому что растёт рынок — и растёт ценность тех, кто умеет в нём работать.</div>
+<div class="sc"><div class="sc-t">Реклама — одна из немногих сфер, где <span>доход растёт каждый год.</span><br><br>Не по договорённости — а потому что растёт сам рынок.<br><br>И <span>чем больше инструментов ты знаешь — тем дальше ты от любого потолка.</span></div></div>
+<div class="src">📚 hh.ru / ADPASS / Cossa / Solar Staff 2024–2025</div>`
+},
+{
+  q:"Кому вообще нужна реклама — это узкий рынок клиентов?",
+  sub:"Прикинем, сколько потенциальных заказчиков у специалиста",
+  opts:["Только крупным компаниям","Небольшому числу — рынок клиентов узкий","Практически всем: миллионы бизнесов, селлеров, блогеров и экспертов","Только тем, у кого есть большой бюджет"],
+  c:2, vok:"Верно! Клиенты — буквально все", vno:"Рынок клиентов гораздо шире",
+  body:`<div class="ititle">🌍 Клиенты — буквально все, у кого что-то продаётся</div>
+<div class="itext">Это одна из немногих профессий, где заказчиком может быть <strong>кто угодно</strong>: от локальной кофейни до федерального бренда, от эксперта-психолога до селлера на маркетплейсе. Всем нужны клиенты — а значит, всем нужна реклама.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">6,8 млн</div><div class="sbl">бизнесов в России</div></div>
+  <div class="sbox"><div class="sbv">1,26 млн</div><div class="sbl">селлеров на маркетплейсах</div></div>
+  <div class="sbox"><div class="sbv">6+</div><div class="sbl">площадок, где размещают рекламу (VK, TG, YouTube, Дзен, TikTok…)</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem">Плюс десятки миллионов блогеров и экспертов. И реклама у блогеров — это не пара платформ, а <strong>6+ соцсетей + офлайн-интеграции.</strong> Специалист, который работает везде, нужен без исключения всем.</div>
+<div class="sc"><div class="sc-t">В большинстве профессий клиентов надо искать.<br><span>В рекламе клиент — это почти каждый, у кого что-то продаётся.</span><br><br>Вопрос не «есть ли спрос», а <span>умеешь ли ты его закрыть.</span></div></div>
+<div class="src">📚 ФНС / Data Insight / AdIndex 2025</div>`
+},
+{
+  q:"Чем маркетолог в рекламе отличается от обычного SMM-специалиста?",
+  sub:"В чём принципиальная разница в доходе и востребованности",
+  opts:["Ничем — это одно и то же","SMM-специалист зарабатывает больше","Маркетолог управляет всем рекламным процессом клиента — стратегия + инструменты + результат в деньгах","Маркетолог только пишет стратегии, без практики"],
+  c:2, vok:"Верно! В этом вся разница в доходе и ценности", vno:"Разница принципиальная — и она напрямую влияет на доход",
+  body:`<div class="ititle">🎯 SMM продаёт инструмент. Маркетолог продаёт результат</div>
+<div class="itext">SMM-специалист ведёт соцсети. <strong>Маркетолог в сфере рекламы</strong> — это правая рука собственника бизнеса: от стратегии до конкретного результата в деньгах. Отсюда и разница в доходе:</div>
+<div class="drow">
+  <div class="bi"><div class="bl">SMM-специалист</div><div class="bt"><div class="bf r2" data-w="25"></div></div><div class="bv">~57К ₽</div></div>
+  <div class="bi"><div class="bl">Таргетолог</div><div class="bt"><div class="bf y" data-w="42"></div></div><div class="bv">70–100К</div></div>
+  <div class="bi"><div class="bl">Закупщик рекламы</div><div class="bt"><div class="bf b" data-w="55"></div></div><div class="bv">80–150К</div></div>
+  <div class="bi"><div class="bl">Комплексный маркетолог</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">200–500К+</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem"><strong>Что умеет комплексный маркетолог:</strong> закупка рекламы у блогеров (6 соцсетей), продажа рекламы, контент-завод, UGC, таргет, офлайн-реклама, работа со СМИ, стратегия, маркировка. <em>Это 10+ услуг с одного клиента.</em></div>
+<div class="sc"><div class="sc-t">Именно поэтому одни в рекламе зарабатывают 57 тысяч, <br>а другие — <span>полмиллиона и больше.</span><br><br>Разница не в удаче. Разница в том, <span>сколько инструментов у тебя в руках — и кто тебя им научил.</span></div></div>
+<div class="src">📚 ADPASS / hh.ru / Школа Александры Самородовой 2025</div>`
+},
+{
+  q:"И последнее: где научиться этому так, чтобы стать таким специалистом?",
+  sub:"Вы увидели рынок. Остался главный вопрос",
+  opts:["Собрать всё по бесплатным урокам самому","Пройти узкий курс по одному инструменту","Учиться у практика, который даёт всю профессию целиком и ведёт лично","Никак — этому нельзя научиться"],
+  c:2, vok:"Верно. И таких мест на рынке — единицы", vno:"На самом деле путь один — и он короче, чем кажется",
+  body:`<div class="ititle">🧭 Профессия целиком — а не по кусочкам</div>
+<div class="itext">Собирать профессию по бесплатным урокам — это годы, каша в голове и ни одного клиента. А почти все платные курсы на рынке — это по сути <strong>одна закупка рекламы</strong>, часто под красивой вывеской «повышение квалификации по закупке». Один инструмент — <strong>тот самый потолок</strong>, из-за которого зарабатывают 57 тысяч. Сильным специалистом делает только одно: <em>вся профессия целиком, от практика, который ведёт тебя лично.</em></div>
+<div class="itext">И учат здесь не «на посмотреть»: Саша <strong>разжёвывает каждый инструмент лично</strong>, а ты отрабатываешь его в <strong>рабочих тетрадях на реальных задачах клиента</strong> — пока не начнёт получаться. Это глубина, до которой узкие курсы просто не доходят.</div>
+<div class="itext">Вы прошли 12 вопросов и сами увидели: <strong>сильнее этой профессии на рынке нет.</strong> Рынок огромный, растёт каждый год, клиенты — все, потолка нет. Осталось только войти в неё правильно — и с первого раза.</div>
+<div class="asq">
+  <div class="asqt">Я не ращу «эсэмэмщиков», не таргетологов и даже не закупщиков рекламы. Я ращу комплексных специалистов, которые закрывают запрос клиента по-разному — и закупка рекламы у них лишь <b>один из инструментов в арсенале</b>, а не вся профессия. Потому что одной закупкой сегодня сыт не будешь. Я даю всё — и поэтому мои ученики не упираются в потолок.</div>
+  <div class="asqa">Александра Самородова</div>
+</div>
+<div class="sc"><div class="sc-t">Вы увидели, <span>почему нет профессии мощнее.</span><br><br>Дальше — самое важное: <span>как войти в неё правильно и у кого учиться.</span><br><br>Смотрите ниже 👇</div></div>
+<div class="src">📚 Школа Александры Самородовой · 18 поток</div>`
+}
+];
+
+let cur=0, sc=0, ans_done=false;
+
+/* подставляем кодовое слово в текст и кнопку */
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('cwWord').textContent=CODEWORD;
+  document.getElementById('cwBtn').innerHTML='Написать помощнику «'+CODEWORD+'» →';
+});
+
+function goToRoles(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('roleWrap').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function selectRole(r){
+  selectedRole=r;
+  const R=ROLES[r];
+  document.getElementById('roleWrap').classList.remove('show');
+  document.getElementById('hookTag').textContent='Ты — '+R.title;
+  document.getElementById('hookTx').innerHTML=R.hook;
+  document.getElementById('hookWrap').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function startFromHook(){
+  document.getElementById('hookWrap').classList.remove('show');
+  document.getElementById('qWrap').style.display='block';
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+  ans_done=false;
+  const q=Q[cur];
+  updProg();
+  const L=['А','Б','В','Г'];
+  document.getElementById('qCont').innerHTML=`
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">ВОПРОС ${cur+1} ИЗ ${Q.length}</div>
+        <div class="q-text">${q.q}</div>
+        ${q.sub?`<div class="q-sub">${q.sub}</div>`:''}
+      </div>
+      <div class="q-body">
+        <div class="options" id="opts">
+          ${q.opts.map((o,i)=>`
+            <div class="opt" id="o${i}" onclick="pick(${i})">
+              <div class="opt-l">${L[i]}</div>
+              <div class="opt-t">${o}</div>
+              <div class="opt-i" id="ic${i}"></div>
+            </div>`).join('')}
+        </div>
+        <div class="ab" id="ab">
+          <div class="verdict" id="vd"></div>
+          <div class="insight">${q.body}</div>
+          ${selectedRole?`<div class="rnote"><span class="rnote-l">💡 Тебе как ${ROLES[selectedRole].short}</span><div class="rnote-t">${ROLES[selectedRole].notes[cur]}</div></div>`:''}
+          <button class="btn-next" onclick="nxt()">${cur<Q.length-1?'Следующий вопрос →':'Смотреть, как войти в профессию →'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+function pick(i){
+  if(ans_done)return;
+  ans_done=true;
+  const q=Q[cur];
+  document.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
+  if(i===q.c){
+    sc++;
+    document.getElementById('o'+i).classList.add('correct');
+    document.getElementById('ic'+i).textContent='✓';
+    const v=document.getElementById('vd');
+    v.className='verdict ok';
+    v.innerHTML='✓ &nbsp;'+q.vok;
+  } else {
+    document.getElementById('o'+i).classList.add('wrong');
+    document.getElementById('ic'+i).textContent='✗';
+    document.getElementById('o'+q.c).classList.add('correct');
+    document.getElementById('ic'+q.c).textContent='✓';
+    const v=document.getElementById('vd');
+    v.className='verdict no';
+    v.innerHTML='✗ &nbsp;'+q.vno;
+  }
+  const ab=document.getElementById('ab');
+  ab.classList.add('show');
+  setTimeout(()=>{
+    document.querySelectorAll('.bf[data-w]').forEach(b=>{b.style.width=b.dataset.w+'%';});
+    ab.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },150);
+}
+function nxt(){
+  cur++;
+  if(cur>=Q.length){showFinal();return;}
+  render();
+  document.getElementById('qCont').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function updProg(){
+  const p=(cur/Q.length)*100;
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('ptxt').textContent=cur+' / '+Q.length;
+}
+function showFinal(){
+  document.getElementById('qWrap').style.display='none';
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('ptxt').textContent=Q.length+' / '+Q.length;
+  const fs=document.getElementById('finalScr');
+  fs.classList.add('show');
+  document.getElementById('sNum').textContent=sc;
+  document.getElementById('sDen').textContent='из '+Q.length;
+  let tit,sub;
+  if(sc>=10){ tit='Вы видите рынок как профессионал'; sub='Вы угадали большинство цифр — значит, чутьё на этот рынок у вас уже есть. Это половина дела. Осталась вторая — превратить чутьё в профессию.'; }
+  else if(sc>=6){ tit='Вы уже видите масштаб'; sub='Вы знаете об этом рынке больше, чем большинство. Но одно дело — видеть цифры, другое — зарабатывать на них. Ниже — как перейти от одного к другому.'; }
+  else { tit='Теперь вы знаете правду о рынке'; sub='Большинство людей не знают этих цифр — а вы теперь знаете. Сильнее этой профессии на рынке нет. Осталось войти в неё правильно.'; }
+  document.getElementById('sTit').textContent=tit;
+  const roleFin = selectedRole ? '<b style="color:#fff">'+ROLES[selectedRole].fin+'</b><br><br>' : '';
+  document.getElementById('sSub').innerHTML = roleFin + sub;
+  fs.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function restart(){
+  cur=0;sc=0;ans_done=false;
+  document.getElementById('finalScr').classList.remove('show');
+  document.getElementById('qWrap').style.display='block';
+  render();
+  document.getElementById('qWrap').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
